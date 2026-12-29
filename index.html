@@ -21,9 +21,10 @@
 const SITE = {
   // Country code + number, digits only, e.g. "919800000000".
   // While empty, WhatsApp opens and asks the visitor to choose a contact.
-  whatsapp: "",
+  whatsapp: "919810178995",
+  phone: "+919810178995",             // the Call buttons
   email: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/actoranatomyy/",
   imdb: "",
 
   portrait: "",                       // tall photo beside the biography
@@ -365,7 +366,7 @@ dialog::backdrop{background:#12110ae0}
 
   <section class="band teal dark" id="contact"><div class="wrap split">
     <div><h2>Work with Saahhil</h2><p class="lead">Send the project, the character and your dates. A short message is enough to start.</p>
-      <div class="row"><a class="btn" data-wa="casting"><svg class="i"><use href="#wa"/></svg>WhatsApp Saahhil</a><a class="btn" data-link="email">Email</a></div></div>
+      <div class="row"><a class="btn" data-wa="casting"><svg class="i"><use href="#wa"/></svg>WhatsApp Saahhil</a><a class="btn" data-link="phone">Call 98101 78995</a><a class="btn" data-link="email">Email</a></div></div>
     <img class="disc" src="art/gaze.webp" alt="Pencil study of an actor looking upward" style="max-width:320px;margin-inline:auto">
   </div></section>
 </div>
@@ -461,7 +462,8 @@ dialog::backdrop{background:#12110ae0}
   </div></section>
 
   <section class="band rust dark" id="enquire"><div class="wrap split">
-    <div><h2>Enquire about training</h2><p class="lead">Tell Saahhil a little about yourself. Your answers open as a WhatsApp message, ready to send.</p></div>
+    <div><h2>Enquire about training</h2><p class="lead">Tell Saahhil a little about yourself. Your answers open as a WhatsApp message, ready to send.</p>
+      <div class="row"><a class="btn" data-link="phone">Call 98101 78995</a><a class="btn" data-link="instagram">@actoranatomyy on Instagram</a></div></div>
     <form id="form">
       <label for="f-name">Your name<input id="f-name" required autocomplete="name"></label>
       <label for="f-exp">Experience<select id="f-exp"><option>Beginner</option><option>Some training</option><option>Working actor</option></select></label>
@@ -476,7 +478,7 @@ dialog::backdrop{background:#12110ae0}
 <footer><div class="wrap">
   <div><a class="brand" href="#actor">Saahhil Sethi</a><p>Actor and acting teacher, Mumbai.</p><p>Actor Anatomyy by Saahhil Sethi</p></div>
   <ul><li><a href="#actor">The actor</a></li><li><a href="#showreel">Showreel</a></li><li><a href="#work">Selected work</a></li><li><a href="#photos">Photographs</a></li></ul>
-  <ul><li><a href="#institute">Actor Anatomyy</a></li><li><a href="#programs">Programs</a></li><li><a data-link="instagram">Instagram</a></li><li><a data-link="imdb">IMDb</a></li></ul>
+  <ul><li><a href="#institute">Actor Anatomyy</a></li><li><a href="#programs">Programs</a></li><li><a data-link="phone">Call 98101 78995</a></li><li><a data-link="instagram">Instagram</a></li><li><a data-link="imdb">IMDb</a></li></ul>
 </div></footer>
 
 <a class="wa" id="wa-float" aria-label="Message Saahhil on WhatsApp" title="Message Saahhil on WhatsApp"><svg><use href="#wa"/></svg></a>
@@ -540,7 +542,7 @@ const MSG={
 const waUrl=t=>`https://wa.me/${SITE.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 $$('[data-wa]').forEach(a=>{a.href=waUrl(MSG[a.dataset.wa]);a.target='_blank';a.rel='noopener'});
 const float=$('#wa-float');float.target='_blank';float.rel='noopener';
-$$('[data-link]').forEach(a=>{const k=a.dataset.link,v=SITE[k];if(!v){(a.closest('li')||a).hidden=true;return}a.href=k==='email'?'mailto:'+v:v;if(k!=='email'){a.target='_blank';a.rel='noopener'}});
+$$('[data-link]').forEach(a=>{const k=a.dataset.link,v=SITE[k];if(!v){(a.closest('li')||a).hidden=true;return}a.href=k==='email'?'mailto:'+v:k==='phone'?'tel:'+v:v;if(k!=='email'&&k!=='phone'){a.target='_blank';a.rel='noopener'}});
 // a real link click, since pop-up windows are often blocked
 const visit=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();
