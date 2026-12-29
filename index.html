@@ -27,6 +27,7 @@ const SITE = {
   imdb: "",
 
   portrait: "",                       // tall photo beside the biography
+  mentorPhoto: "",                    // tall photo on the institute tab; uses the portrait if empty
   stagePhoto: "",                     // wide photo, theatre
   screenPhoto: "",                    // wide photo, film or series
   teachingPhoto: "",                  // wide photo, Saahhil teaching
@@ -40,12 +41,12 @@ const SITE = {
 
   // type must be "Film", "Series" or "Theatre"
   credits: [
+    { type: "Theatre", title: "Tughlaq",          role: "Muhammad bin Tughlaq", by: "written by Girish Karnad", year: "2026", photo: "" },
+    { type: "Theatre", title: "Maharathi",        role: "Duryodhana",           by: "", year: "", photo: "" },
+    { type: "Theatre", title: "Katha Ek Kans Ki", role: "Kans",                 by: "", year: "", photo: "" },
+    { type: "Film",    title: "Assi", role: "One of the principal antagonists", by: "directed by Anubhav Sinha", year: "", photo: "" },
     { type: "Film",    title: "", role: "", by: "", year: "", photo: "" },
-    { type: "Film",    title: "", role: "", by: "", year: "", photo: "" },
-    { type: "Series",  title: "", role: "", by: "", year: "", photo: "" },
-    { type: "Series",  title: "", role: "", by: "", year: "", photo: "" },
-    { type: "Theatre", title: "", role: "", by: "", year: "", photo: "" },
-    { type: "Theatre", title: "", role: "", by: "", year: "", photo: "" }
+    { type: "Series",  title: "", role: "", by: "", year: "", photo: "" }
   ],
 
   gallery: [
@@ -98,7 +99,7 @@ const SITE = {
 html{scroll-behavior:smooth;scroll-padding-top:128px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper) url(art/paper.webp) 0 0/2000px;background-blend-mode:soft-light;color:var(--ink);font:400 19px/1.55 var(--serif);overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-#casting,#feedback,#philosophy{scroll-margin-top:44px}
+#casting,#feedback,#philosophy,#mentor{scroll-margin-top:44px}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 h1,h2{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(46px,6.4vw,92px);font-style:italic;letter-spacing:-.01em}
@@ -131,7 +132,7 @@ header{position:sticky;top:0;z-index:20}
 .tabs button+button{border-left:1.5px solid var(--olive)}
 .tabs button[aria-selected=true]{background:var(--olive);color:var(--paper)}
 .tabs button:focus-visible{outline-offset:-5px}
-.sub{background:var(--olive);color:var(--paper);display:flex;justify-content:center;gap:clamp(4px,2.4vw,38px);padding:0 var(--gut);overflow-x:auto;scrollbar-width:none}
+.sub{background:var(--olive);color:var(--paper);display:flex;justify-content:safe center;gap:clamp(4px,2.4vw,38px);padding:0 var(--gut);overflow-x:auto;scrollbar-width:none}
 .sub::-webkit-scrollbar{display:none}
 .sub a{flex:none;text-decoration:none;padding:9px 8px;min-height:44px;font-size:18px;display:flex;align-items:center;border-bottom:3px solid transparent}
 .sub a:hover{border-color:var(--amber)}
@@ -304,7 +305,7 @@ dialog::backdrop{background:#12110ae0}
     <a href="#about">About</a><a href="#showreel">Showreel</a><a href="#work">Work</a><a href="#photos">Photos</a><a href="#casting">Casting details</a><a href="#contact">Contact</a>
   </nav>
   <nav class="sub" data-for="institute" aria-label="Actor Anatomyy" hidden>
-    <a href="#about-institute">The institute</a><a href="#philosophy">Philosophy</a><a href="#training">What you train</a><a href="#programs">Programs</a><a href="#sessions">In session</a><a href="#feedback">Student feedback</a><a href="#enquire">Enquire</a>
+    <a href="#about-institute">The institute</a><a href="#philosophy">Philosophy</a><a href="#mentor">Our mentor</a><a href="#training">What you train</a><a href="#programs">Programs</a><a href="#sessions">In session</a><a href="#feedback">Student feedback</a><a href="#enquire">Enquire</a>
   </nav>
 </header>
 
@@ -332,10 +333,10 @@ dialog::backdrop{background:#12110ae0}
   <section class="sec" id="about"><div class="wrap split">
     <div>
       <h2>An actor first</h2>
-      <p class="lead">Saahhil Sethi is a theatre actor with more than 18 years on stage, who continues to work in Hindi films and series.</p>
-      <p>He doesn’t belong to one school of acting. In his own performances he blends several, choosing whatever brings the character closest to the truth of the scene.</p>
-      <p>That same curiosity led him to teaching. In 2022 he and his colleagues founded Actor Anatomyy, his acting institute in Mumbai, where he works with complete beginners and professionals alike.</p>
-      <div class="facts"><div><b>18+</b><span>years as a theatre actor</span></div><div><b>6+</b><span>years training actors</span></div></div>
+      <p class="lead">Saahhil Sethi is a Mumbai-based actor, theatre practitioner, director and acting mentor with two decades of experience in theatre.</p>
+      <p>Having made a significant contribution to Delhi’s theatre circuit, he is known for portraying psychologically complex characters, including Duryodhana in the award-winning play <i>Maharathi</i>, Kans in <i>Katha Ek Kans Ki</i>, and Muhammad bin Tughlaq in Girish Karnad’s <i>Tughlaq</i>, which opened in Mumbai in 2026. In <i>Katha Ek Kans Ki</i>, Saahhil took on the role of Kans under the same director who had earlier introduced Nawazuddin Siddiqui in the character.</p>
+      <p>Alongside theatre, he has worked in several films and web series, portraying significant and pivotal characters. His screen credits include <i>Assi</i>, directed by Anubhav Sinha, in which he played one of the principal antagonists, and projects associated with directors Bejoy Nambiar, Sajid Ali and Prem Mistry, among other screen productions.</p>
+      <div class="facts"><div><b>20</b><span>years of experience in theatre</span></div><div><b>300+</b><span>students trained</span></div></div>
     </div>
     <div id="portrait"></div>
   </div></section>
@@ -406,8 +407,21 @@ dialog::backdrop{background:#12110ae0}
       <p class="lead">At Actor Anatomyy, our training philosophy is rooted in the belief that acting is a skill that can be studied, understood, developed and refined through rigorous practice.</p>
       <p>Our methodology focuses on understanding the actor’s inner and outer mechanisms — thought processes, psychological impulses, emotional responses, human behaviour and physical expression.</p>
       <p>We move beyond the superficial execution of emotions or dialogue, encouraging actors to understand the thought and behavioural patterns that make a performance truthful and convincing.</p>
-      <p>Our approach draws from the study of great Indian and international performers, their techniques and performances.</p>
+      <p>Our approach draws from the study of great Indian and international performers, their techniques, performances and artistic journeys. We aspire to bring Indian actors closer to international standards of acting while preserving their individuality and artistic identity.</p>
+      <p>Through observation, experimentation, research and personalised training, we encourage actors to question familiar methods, deepen their understanding of human behaviour and continuously discover new dimensions of the craft.</p>
     </div>
+  </div></section>
+
+  <section class="sec" id="mentor" style="padding-top:0"><div class="wrap split">
+    <div>
+      <h2>Our mentor</h2>
+      <p class="lead">Saahhil Sethi is a Mumbai-based actor, theatre practitioner, director and acting mentor with two decades of experience in theatre.</p>
+      <p>Having made a significant contribution to Delhi’s theatre circuit, he is known for portraying psychologically complex characters, including Duryodhana in the award-winning play <i>Maharathi</i>, Kans in <i>Katha Ek Kans Ki</i>, and Muhammad bin Tughlaq in Girish Karnad’s <i>Tughlaq</i>, which opened in Mumbai in 2026. In <i>Katha Ek Kans Ki</i>, Saahhil took on the role of Kans under the same director who had earlier introduced Nawazuddin Siddiqui in the character.</p>
+      <p>Alongside theatre, he has worked in several films and web series, portraying significant and pivotal characters. His screen credits include <i>Assi</i>, directed by Anubhav Sinha, in which he played one of the principal antagonists, and projects associated with directors Bejoy Nambiar, Sajid Ali and Prem Mistry, among other screen productions.</p>
+      <p>He is one of the founding members of Prism Theatre Society, Delhi, and Elysian Theatre Company, Mumbai. Having trained over 300 students, he places greater emphasis on one-on-one training than conventional group workshops, believing that individual attention allows him to understand an actor’s vulnerabilities, strengths and limitations, and work closely on their development.</p>
+      <p>His approach to acting is rooted in the study of human psychology, behavioural patterns and the deeper mechanisms of performance. An eternal student of the craft, he continues to explore, question and research acting through every character and production, believing that every performance is an opportunity to understand human nature more deeply.</p>
+    </div>
+    <div id="mentor-photo"></div>
   </div></section>
 
   <section class="band teal dark" id="training"><div class="wrap">
@@ -423,8 +437,9 @@ dialog::backdrop{background:#12110ae0}
   </div></section>
 
   <section class="sec" id="programs"><div class="wrap">
-    <div class="head"><h2>Courses and programs</h2><p>Highly personalised training with limited batch sizes, for focused mentorship and individual attention. For availability, fees and enrolment, contact Actor Anatomyy directly.</p></div>
+    <div class="head"><h2>Courses and programs</h2><p>Highly personalised acting training programs with limited batch sizes, ensuring focused mentorship and individual attention. All our programs are conducted as personal training programs, with a maximum of two to three students per batch, depending on the course.</p></div>
     <div id="progs"></div>
+    <p style="margin-top:28px">For program availability, fees and enrolment details, contact Actor Anatomyy directly.</p>
   </div></section>
 
   <div id="teach" class="pair" style="grid-template-columns:1fr;margin-top:0"></div>
@@ -475,15 +490,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* programs */
 const PROGRAMS=[
- {img:'gaze',alt:'Pencil study of a face in profile',name:'Beginner’s Level 1',text:'A foundation program for aspiring and beginner actors, covering the essential elements of acting.',topics:['Actor’s body and body language','Voice and speech','Imagination and observation','Emotion and nervous system','Introduction to scene work','Character instinct'],info:['2 months','Up to 3 students']},
- {img:'colosseum',alt:'Pencil study of an ancient amphitheatre',name:'Beginner’s Level 2',text:'An extension of the foundational program, introducing prominent acting schools, methodologies and techniques practised around the world, alongside the distinctive approach and working methods of Actor Anatomyy.',info:['2 months','Up to 3 students']},
- {img:'study',alt:'Pencil study of a seated figure',name:'Advanced Acting Training, 1 month',text:'An intensive personal training program focusing on advanced acting skills, performance nuances, psychological understanding and the refinement of an actor’s craft.',info:['1 month','Up to 2 actors']},
- {img:'motion',alt:'Pencil study of a figure in motion',name:'Advanced Acting Training, 2 months',text:'An extended and intensive training experience to deepen an actor’s understanding of performance, explore complex acting processes and develop greater command over the craft.',info:['2 months','Up to 2 actors']},
- {img:'mask',alt:'A sculpted head that is half brain, half face',name:'Character Building Program',text:'A specialised program on the psychological, emotional, behavioural and physical development of a character, enabling actors to build layered and convincing performances.',info:['Ask for duration and batch size']},
+ {img:'gaze',alt:'Pencil study of a face in profile',name:'Beginner’s Level – 1',text:'A foundation program for aspiring and beginner actors, covering the essential elements of acting.',topics:['Actor’s body and body language','Voice and speech','Imagination and observation','Emotion and nervous system','Introduction to scene work','Character instinct'],info:['2 months','Up to 3 students']},
+ {img:'colosseum',alt:'Pencil study of an ancient amphitheatre',name:'Beginner’s Level – 2',text:'An extension of the foundational program, introducing actors to prominent acting schools, methodologies and techniques practised around the world, alongside the distinctive approach and working methods followed at Actor Anatomyy.',info:['2 months','Up to 3 students']},
+ {img:'study',alt:'Pencil study of a seated figure',name:'Advanced Acting Training Program',text:'An intensive personal training program focusing on advanced acting skills, performance nuances, psychological understanding and the refinement of an actor’s craft.',info:['1 month','Up to 2 actors']},
+ {img:'motion',alt:'Pencil study of a figure in motion',name:'Advanced Acting Training Program',text:'An extended and intensive training experience designed to deepen an actor’s understanding of performance, explore complex acting processes and develop greater command over the craft.',info:['2 months','Up to 2 actors']},
+ {img:'mask',alt:'A sculpted head that is half brain, half face',name:'Character Building Program',text:'A specialised program focused on the psychological, emotional, behavioural and physical development of a character, enabling actors to build layered and convincing performances.',info:['Ask for duration and batch size']},
  {img:'gesture',alt:'Pencil study of an actor gesturing',name:'Specialised 15-Day Workshops',text:'Short-term, focused group workshops exploring specific dimensions of acting, performance and the creative process through practical exercises and collective exploration.',info:['15 days','Group workshop']}
 ];
 $('#progs').innerHTML=PROGRAMS.map((p,i)=>`<article class="prog"><img class="disc" src="art/${p.img}.webp" alt="${p.alt}" loading="lazy"><div><h3>${p.name}</h3><p>${p.text}</p>${p.topics?`<p class="topics">${p.topics.join(', ')}.</p>`:''}</div><ul>${p.info.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#enquire" data-prog="${i}" aria-label="Enquire about ${p.name}">Enquire</a></article>`).join('');
-$('#f-prog').innerHTML=PROGRAMS.map(p=>`<option>${p.name}</option>`).join('')+'<option>Not sure yet</option>';
+$('#f-prog').innerHTML=PROGRAMS.map(p=>`<option>${p.name}${/^Advanced/.test(p.name)?`, ${p.info[0]}`:''}</option>`).join('')+'<option>Not sure yet</option>';
 
 /* media slots: a photo or video when one is set, a drawn placeholder until then */
 const geo=n=>{const x=[30,68,50][n%3];return `<svg class="geo" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" stroke-width="1.2" aria-hidden="true"><circle cx="${x}" cy="44" r="30"/><circle cx="${100-x}" cy="60" r="19"/><path d="M0 44H100M${x} 0V100"/><g fill="#cda96f" stroke="none"><circle cx="${x}" cy="14" r=".9"/><circle cx="${x-30}" cy="44" r=".9"/><circle cx="${x+30}" cy="44" r=".9"/></g></svg>`};
@@ -497,6 +512,7 @@ const slot=({title,note='',photo='',video,cls='wide',light})=>{
 };
 const vid=v=>slot({title:v.title,note:v.note,photo:v.poster,video:v.video});
 $('#portrait').innerHTML=slot({title:'Portrait',photo:SITE.portrait,cls:'tall',light:1});
+$('#mentor-photo').innerHTML=slot({title:'Saahhil Sethi',photo:SITE.mentorPhoto||SITE.portrait,cls:'tall',light:1});
 $('#reels').innerHTML=SITE.reels.map(vid).join('');
 $('#wvids').innerHTML=SITE.instituteVideos.map(vid).join('');
 $('#pair').innerHTML=slot({title:'On stage',photo:SITE.stagePhoto,cls:'',light:1})+slot({title:'On screen',photo:SITE.screenPhoto,cls:''});
@@ -537,11 +553,11 @@ const show=t=>{
   $$('[role=tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   float.href=waUrl(MSG[t]);
 };
-const go=h=>{if(h==='workshop')h='institute'; // older links
+const go=(h,behavior)=>{if(h==='workshop')h='institute'; // older links
   const el=document.getElementById(h)||$('#actor'),p=el.closest('[role=tabpanel]');
   if(!p)return;
   show(p.id);
-  if(el===p)scrollTo({top:0,behavior:'instant'});else el.scrollIntoView()};
+  if(el===p)scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({behavior})};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]'),m=e.target.closest('[data-m]');
   if(m)return open(media[m.dataset.m]);
@@ -553,7 +569,10 @@ $$('[role=tab]').forEach(b=>{
   b.onclick=()=>{location.hash=b.dataset.tab;go(b.dataset.tab)};
   b.onkeydown=e=>{if(!/^Arrow(Left|Right)$/.test(e.key))return;const o=$$('[role=tab]').find(x=>x!==b);o.click();o.focus()}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-go(location.hash.slice(1));
+go(location.hash.slice(1),'instant');
+// land again once fonts and images have settled, unless the visitor has already moved
+let moved=false;for(const x of['wheel','touchstart','keydown','pointerdown'])addEventListener(x,()=>moved=true,{once:true,passive:true});
+addEventListener('load',()=>{if(!moved&&location.hash)go(location.hash.slice(1),'instant')});
 
 /* viewer */
 const dlg=$('#dlg'),view=$('#view');
