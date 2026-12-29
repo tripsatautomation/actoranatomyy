@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saahil Singh Sethi</title>
 <meta name="claude:search" content="Portfolio website for Saahil Singh Sethi, actor and acting teacher in Mumbai. Two tabs: the actor (biography, showreel, work, photographs, casting details) and the institute, Actor Anatomyy by Saahil Sethi (about, training philosophy, six programs, student feedback, enquiry form). Parchment paper look with a brain-and-face artwork, coloured ribbons and slanted colour bands. Photos, videos and credits are placeholders.">
-<meta name="description" content="Saahil Singh Sethi, actor and acting teacher in Mumbai. Showreel, work and photographs, plus personal acting training and workshops at Actor Anatomyy by Saahil Sethi.">
+<meta name="description" content="Saahil Singh Sethi, actor and acting teacher in Mumbai. Showreel, work and photographs, plus Actor Anatomyy by Saahil Sethi, his training institute of acting.">
 <link rel="icon" href="art/mask.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@ const SITE = {
     ["Represented by", ""]
   ],
 
-  workshopVideos: [
+  instituteVideos: [
     { title: "Inside a session",    note: "A short film from the training floor", video: "", poster: "" },
     { title: "Exercise in practice", note: "One exercise, start to finish",       video: "", poster: "" },
     { title: "Saahil on acting",    note: "A talk or interview clip",             video: "", poster: "" }
@@ -140,7 +140,7 @@ header{position:sticky;top:0;z-index:20}
 .hero{position:relative;min-height:min(680px,calc(100svh - 118px));display:grid;align-items:center;padding:48px var(--gut) calc(48px + var(--slant));isolation:isolate;overflow:hidden}
 .hero .art{position:absolute;z-index:-1;mix-blend-mode:multiply;pointer-events:none;max-width:none}
 #actor .art{right:-24vw;top:50%;width:max(1150px,106vw);transform:translateY(-54%);-webkit-mask:linear-gradient(90deg,transparent 4%,#000 32%,#000 90%,transparent),linear-gradient(transparent,#000 16%,#000 76%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 4%,#000 32%,#000 90%,transparent),linear-gradient(transparent,#000 16%,#000 76%,transparent);mask-composite:intersect}
-#workshop .art{right:max(-2vw,calc(50vw - 720px));top:50%;width:min(54vw,740px);transform:translateY(-47%);-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+#institute .art{right:max(-2vw,calc(50vw - 720px));top:50%;width:min(54vw,740px);transform:translateY(-47%);-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
 .hero .txt{max-width:600px}
 .hero p.by{font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);margin-top:10px}
 .hero p{font-size:clamp(21px,1.9vw,27px);line-height:1.4;font-style:italic;margin-top:22px;max-width:25ch}
@@ -205,7 +205,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,72px)}
 dl div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
 dt{font-weight:600}dd{text-align:right}.todo{color:#74603a;font-style:italic}
 
-/* workshop */
+/* institute */
 .disc{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(24px,4vw,56px);margin-top:44px}
 .six h3{border-top:1px solid #f4e5cd80;padding-top:16px}.six p{margin-top:6px}
@@ -266,9 +266,9 @@ dialog::backdrop{background:#12110ae0}
   .tabs{width:100%}.tabs button{flex:1}
   .sub{justify-content:flex-start}
   .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:0;min-height:0}
-  #actor .art,#workshop .art{position:relative;transform:none;top:auto;right:auto;flex:none}
+  #actor .art,#institute .art{position:relative;transform:none;top:auto;right:auto;flex:none}
   #actor .art{width:200vw;margin-left:-78vw}
-  #workshop .art{width:min(100vw,520px);align-self:center;margin:0 calc(var(--gut)*-1) -10px}
+  #institute .art{width:min(100vw,520px);align-self:center;margin:0 calc(var(--gut)*-1) -10px}
   #actor .txt{margin-top:-8px}
   .twin,.split,.ex,.pair,.cards,dl,footer .wrap,form{grid-template-columns:minmax(0,1fr)}
   .twin>div:first-child{padding-bottom:44px}
@@ -297,14 +297,14 @@ dialog::backdrop{background:#12110ae0}
     <a class="brand" href="#actor">Saahil Singh Sethi</a>
     <div class="tabs" role="tablist" aria-label="Site sections">
       <button role="tab" id="tab-actor" aria-controls="actor" data-tab="actor" aria-selected="true">The actor</button>
-      <button role="tab" id="tab-workshop" aria-controls="workshop" data-tab="workshop" aria-selected="false" tabindex="-1">Actor Anatomyy</button>
+      <button role="tab" id="tab-institute" aria-controls="institute" data-tab="institute" aria-selected="false" tabindex="-1">Actor Anatomyy</button>
     </div>
   </div>
   <nav class="sub" data-for="actor" aria-label="The actor">
     <a href="#about">About</a><a href="#showreel">Showreel</a><a href="#work">Work</a><a href="#photos">Photos</a><a href="#casting">Casting details</a><a href="#contact">Contact</a>
   </nav>
-  <nav class="sub" data-for="workshop" aria-label="Actor Anatomyy" hidden>
-    <a href="#institute">The institute</a><a href="#philosophy">Philosophy</a><a href="#training">What you train</a><a href="#programs">Programs</a><a href="#sessions">In session</a><a href="#feedback">Student feedback</a><a href="#enquire">Enquire</a>
+  <nav class="sub" data-for="institute" aria-label="Actor Anatomyy" hidden>
+    <a href="#about-institute">The institute</a><a href="#philosophy">Philosophy</a><a href="#training">What you train</a><a href="#programs">Programs</a><a href="#sessions">In session</a><a href="#feedback">Student feedback</a><a href="#enquire">Enquire</a>
   </nav>
 </header>
 
@@ -325,8 +325,8 @@ dialog::backdrop{background:#12110ae0}
   <section class="twin">
     <div class="plum dark"><h2>Casting Saahil</h2><p>For auditions, self-tapes, availability and dates, message him directly.</p>
       <div class="row"><a class="btn" data-wa="casting"><svg class="i"><use href="#wa"/></svg>Message about a role</a></div></div>
-    <div class="teal dark"><h2>Train with Saahil</h2><p>Personal training and workshops for beginners and working actors.</p>
-      <div class="row"><a class="btn" href="#workshop">Visit Actor Anatomyy</a></div></div>
+    <div class="teal dark"><h2>Train with Saahil</h2><p>Personal training for beginners and working actors at his institute, Actor Anatomyy.</p>
+      <div class="row"><a class="btn" href="#institute">Visit Actor Anatomyy</a></div></div>
   </section>
 
   <section class="sec" id="about"><div class="wrap split">
@@ -369,15 +369,15 @@ dialog::backdrop{background:#12110ae0}
   </div></section>
 </div>
 
-<!-- =========================== THE WORKSHOP =========================== -->
-<div id="workshop" role="tabpanel" aria-labelledby="tab-workshop" hidden>
+<!-- =========================== THE INSTITUTE =========================== -->
+<div id="institute" role="tabpanel" aria-labelledby="tab-institute" hidden>
   <section class="hero">
     <img class="art" src="art/emblem.webp" width="1254" height="1254" alt="Actor Anatomyy, Training and Research Institute of Acting">
     <div class="txt">
       <h1>Actor Anatomyy</h1>
       <p class="by">by Saahil Sethi</p>
       <div class="rule"></div>
-      <p>A focused space for serious actors to train, explore, research and evolve.</p>
+      <p>A training and research institute of acting, for serious actors.</p>
       <div class="row"><a class="btn solid" href="#programs">See the programs</a><a class="btn" href="#enquire">Enquire</a></div>
     </div>
   </section>
@@ -385,15 +385,15 @@ dialog::backdrop{background:#12110ae0}
   <section class="twin">
     <div class="rust dark"><h2>Train in person</h2><p>Personal training in Mumbai, with two or three students in a batch, depending on the course.</p>
       <div class="row"><a class="btn" data-wa="batch"><svg class="i"><use href="#wa"/></svg>Ask about the next batch</a></div></div>
-    <div class="plum dark"><h2>15-day workshops</h2><p>Short group workshops, each exploring one dimension of acting through practical exercises.</p>
-      <div class="row"><a class="btn" data-wa="group"><svg class="i"><use href="#wa"/></svg>Ask about workshop dates</a></div></div>
+    <div class="plum dark"><h2>Six courses</h2><p>From a beginner’s foundation to advanced training and character building.</p>
+      <div class="row"><a class="btn" href="#programs">See the courses</a></div></div>
   </section>
 
-  <section class="sec" id="institute"><div class="wrap split">
+  <section class="sec" id="about-institute"><div class="wrap split">
     <div>
       <h2>About the institute</h2>
       <p class="lead">Founded in 2022 by Saahil Sethi and his colleagues, Actor Anatomyy was established with the vision of developing actors through a deeper and more comprehensive understanding of the craft.</p>
-      <p>We approach acting as a skill that demands continuous study, discipline and refinement. While acknowledging its spiritual dimension, we believe its foundation lies in understanding the mechanism of the skill itself: the mind, the body, human behaviour and the nuances that shape performance.</p>
+      <p>We approach acting as a skill that demands continuous study, discipline and refinement. While acknowledging its spiritual dimension, we believe its foundation lies in understanding the mechanism of the skill itself — the mind, the body, human behaviour and the nuances that shape performance.</p>
       <p>Our approach draws inspiration from the work of distinguished actors from Indian and international cinema and theatre, studying their craft, performances and artistic journeys to understand the standards of excellence in acting.</p>
     </div>
     <img class="disc" src="art/study.webp" alt="Pencil study of a seated figure absorbed in a text">
@@ -404,8 +404,9 @@ dialog::backdrop{background:#12110ae0}
     <div>
       <h2>Our training philosophy</h2>
       <p class="lead">At Actor Anatomyy, our training philosophy is rooted in the belief that acting is a skill that can be studied, understood, developed and refined through rigorous practice.</p>
-      <p>Our methodology focuses on understanding the actor’s inner and outer mechanisms: thought processes, psychological impulses, emotional responses, human behaviour and physical expression.</p>
+      <p>Our methodology focuses on understanding the actor’s inner and outer mechanisms — thought processes, psychological impulses, emotional responses, human behaviour and physical expression.</p>
       <p>We move beyond the superficial execution of emotions or dialogue, encouraging actors to understand the thought and behavioural patterns that make a performance truthful and convincing.</p>
+      <p>Our approach draws from the study of great Indian and international performers, their techniques and performances.</p>
     </div>
   </div></section>
 
@@ -460,7 +461,7 @@ dialog::backdrop{background:#12110ae0}
 <footer><div class="wrap">
   <div><a class="brand" href="#actor">Saahil Singh Sethi</a><p>Actor and acting teacher, Mumbai.</p><p>Actor Anatomyy by Saahil Sethi</p></div>
   <ul><li><a href="#actor">The actor</a></li><li><a href="#showreel">Showreel</a></li><li><a href="#work">Selected work</a></li><li><a href="#photos">Photographs</a></li></ul>
-  <ul><li><a href="#workshop">Actor Anatomyy</a></li><li><a href="#programs">Programs</a></li><li><a data-link="instagram">Instagram</a></li><li><a data-link="imdb">IMDb</a></li></ul>
+  <ul><li><a href="#institute">Actor Anatomyy</a></li><li><a href="#programs">Programs</a></li><li><a data-link="instagram">Instagram</a></li><li><a data-link="imdb">IMDb</a></li></ul>
 </div></footer>
 
 <a class="wa" id="wa-float" aria-label="Message Saahil on WhatsApp" title="Message Saahil on WhatsApp"><svg><use href="#wa"/></svg></a>
@@ -497,7 +498,7 @@ const slot=({title,note='',photo='',video,cls='wide',light})=>{
 const vid=v=>slot({title:v.title,note:v.note,photo:v.poster,video:v.video});
 $('#portrait').innerHTML=slot({title:'Portrait',photo:SITE.portrait,cls:'tall',light:1});
 $('#reels').innerHTML=SITE.reels.map(vid).join('');
-$('#wvids').innerHTML=SITE.workshopVideos.map(vid).join('');
+$('#wvids').innerHTML=SITE.instituteVideos.map(vid).join('');
 $('#pair').innerHTML=slot({title:'On stage',photo:SITE.stagePhoto,cls:'',light:1})+slot({title:'On screen',photo:SITE.screenPhoto,cls:''});
 $('#teach').innerHTML=slot({title:'On the floor with actors',photo:SITE.teachingPhoto,cls:'',light:1});
 $('#gal').innerHTML=SITE.gallery.map((g,i)=>slot({title:g.label,photo:g.photo,cls:'',light:i%2===0})).join('');
@@ -516,10 +517,9 @@ $('#filter').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){work(
 /* whatsapp */
 const MSG={
   actor:'Hello Saahil, I found you through your website and would like to get in touch.',
-  workshop:'Hello Saahil, I would like to know more about training at Actor Anatomyy.',
+  institute:'Hello Saahil, I would like to know more about training at Actor Anatomyy.',
   casting:'Hello Saahil, I would like to talk to you about a role.',
-  batch:'Hello Saahil, when does the next in-person acting batch start?',
-  group:'Hello Saahil, when is the next 15-day workshop at Actor Anatomyy?'
+  batch:'Hello Saahil, when does the next batch at Actor Anatomyy start?'
 };
 const waUrl=t=>`https://wa.me/${SITE.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 $$('[data-wa]').forEach(a=>{a.href=waUrl(MSG[a.dataset.wa]);a.target='_blank';a.rel='noopener'});
@@ -537,7 +537,8 @@ const show=t=>{
   $$('[role=tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   float.href=waUrl(MSG[t]);
 };
-const go=h=>{const el=document.getElementById(h)||$('#actor'),p=el.closest('[role=tabpanel]');
+const go=h=>{if(h==='workshop')h='institute'; // older links
+  const el=document.getElementById(h)||$('#actor'),p=el.closest('[role=tabpanel]');
   if(!p)return;
   show(p.id);
   if(el===p)scrollTo({top:0,behavior:'instant'});else el.scrollIntoView()};
