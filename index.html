@@ -44,6 +44,7 @@ const SITE = {
   feedback: [
     { kind: "video", main: true, name: "Actors on the training and their mentor", note: "Watch the film, 2 minutes", video: "media/actors-feedback.mp4", poster: "media/actors-feedback-poster.webp" },
     { kind: "video", name: "Students on their training", note: "Watch the film", video: "media/student-feedback.mp4", poster: "media/feedback-poster.webp" },
+    { kind: "video", name: "Darrel and Anurag", note: "New Zealand and Delhi, 4 minutes", video: "media/darrel-anurag-feedback.mp4", poster: "media/darrel-anurag-poster.webp" },
     { kind: "quote", name: "@divi_aagstay",  text: "You are not only knowledgeable, technically but you are great Mentor also." },
     { kind: "note",  name: "@rudrakshgargg", text: "It enhanced the acting training I have been pursuing for the past two years and significantly transformed my approach toward acting." },
     { kind: "note",  name: "@shaant.anu",    text: "For me, it’s been an incredibly transformative journey of self-discovery and a deeper understanding of the craft." },
@@ -171,6 +172,8 @@ button.ph:hover .play{background:var(--rust)}
 .fb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .fb>*{min-height:270px;aspect-ratio:auto}
 .fb .main{grid-row:span 3}.fb .main .play{top:60%}.fb .main>img{object-position:50% 20%}
+/* the last quote closes the section across the full width */
+.fb>.say:last-child{grid-column:1/-1;min-height:0;font-size:clamp(26px,2.6vw,36px);text-align:center;align-items:center}
 .say{border-radius:10px;padding:28px;font-style:italic;font-size:23px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .say span{font-size:18px;font-style:normal}
 .say.q{background:var(--olive);color:var(--paper)}.say.n{background:#e6c99d}
@@ -220,7 +223,7 @@ dialog::backdrop{background:#12110ae0}
   .split .ph,.disc{max-width:420px;margin-inline:auto}
 }
 @media(max-width:560px){
-  .fb{grid-template-columns:1fr}.fb>*{height:auto;min-height:220px}.fb .main{grid-row:auto;aspect-ratio:4/5}
+  .fb{grid-template-columns:1fr}.fb>*{height:auto;min-height:220px}.fb>.say:last-child{min-height:0}.fb .main{grid-row:auto;aspect-ratio:4/5}
   .prog{grid-template-columns:76px 1fr;align-items:start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
