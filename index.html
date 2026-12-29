@@ -305,16 +305,16 @@ dialog::backdrop{background:#12110ae0}
 
 <header>
   <div class="top">
-    <a class="brand" href="#actor">Saahhil Sethi</a>
+    <a class="brand" href="#institute">Saahhil Sethi</a>
     <div class="tabs" role="tablist" aria-label="Site sections">
-      <button role="tab" id="tab-actor" aria-controls="actor" data-tab="actor" aria-selected="true">The actor</button>
-      <button role="tab" id="tab-institute" aria-controls="institute" data-tab="institute" aria-selected="false" tabindex="-1">Actor Anatomyy</button>
+      <button role="tab" id="tab-institute" aria-controls="institute" data-tab="institute" aria-selected="true">Actor Anatomyy</button>
+      <button role="tab" id="tab-actor" aria-controls="actor" data-tab="actor" aria-selected="false" tabindex="-1">The actor</button>
     </div>
   </div>
-  <nav class="sub" data-for="actor" aria-label="The actor">
+  <nav class="sub" data-for="actor" aria-label="The actor" hidden>
     <a href="#about">About</a><a href="#showreel">Showreel</a><a href="#work">Work</a><a href="#photos">Photos</a><a href="#casting">Casting details</a><a href="#contact">Contact</a>
   </nav>
-  <nav class="sub" data-for="institute" aria-label="Actor Anatomyy" hidden>
+  <nav class="sub" data-for="institute" aria-label="Actor Anatomyy">
     <a href="#about-institute">The institute</a><a href="#philosophy">Philosophy</a><a href="#mentor">Our mentor</a><a href="#training">What you train</a><a href="#programs">Programs</a><a href="#sessions">In session</a><a href="#feedback">Student feedback</a><a href="#enquire">Enquire</a>
   </nav>
 </header>
@@ -322,7 +322,7 @@ dialog::backdrop{background:#12110ae0}
 <main id="main">
 
 <!-- ============================ THE ACTOR ============================ -->
-<div id="actor" role="tabpanel" aria-labelledby="tab-actor">
+<div id="actor" role="tabpanel" aria-labelledby="tab-actor" hidden>
   <section class="hero">
     <img class="art" src="art/hero.webp" width="1995" height="609" alt="Ribbons of coloured paper streaming from a sculpted head that is half brain, half face">
     <div class="txt">
@@ -381,7 +381,7 @@ dialog::backdrop{background:#12110ae0}
 </div>
 
 <!-- =========================== THE INSTITUTE =========================== -->
-<div id="institute" role="tabpanel" aria-labelledby="tab-institute" hidden>
+<div id="institute" role="tabpanel" aria-labelledby="tab-institute">
   <section class="hero">
     <img class="art" src="art/emblem.webp" width="1254" height="1254" alt="Actor Anatomyy, Training and Research Institute of Acting">
     <div class="txt">
@@ -485,9 +485,9 @@ dialog::backdrop{background:#12110ae0}
 </main>
 
 <footer><div class="wrap">
-  <div><a class="brand" href="#actor">Saahhil Sethi</a><p>Actor and acting teacher, Mumbai.</p><p>Actor Anatomyy by Saahhil Sethi</p></div>
-  <ul><li><a href="#actor">The actor</a></li><li><a href="#showreel">Showreel</a></li><li><a href="#work">Selected work</a></li><li><a href="#photos">Photographs</a></li></ul>
+  <div><a class="brand" href="#institute">Saahhil Sethi</a><p>Actor and acting teacher, Mumbai.</p><p>Actor Anatomyy by Saahhil Sethi</p></div>
   <ul><li><a href="#institute">Actor Anatomyy</a></li><li><a href="#programs">Programs</a></li><li><a data-link="phone">Call 98101 78995</a></li><li><a data-link="instagram">Instagram</a></li><li><a data-link="imdb">IMDb</a></li></ul>
+  <ul><li><a href="#actor">The actor</a></li><li><a href="#showreel">Showreel</a></li><li><a href="#work">Selected work</a></li><li><a href="#photos">Photographs</a></li></ul>
 </div></footer>
 
 <a class="wa" id="wa-float" aria-label="Message Saahhil on WhatsApp" title="Message Saahhil on WhatsApp"><svg><use href="#wa"/></svg></a>
@@ -565,7 +565,7 @@ const show=t=>{
   float.href=waUrl(MSG[t]);
 };
 const go=(h,behavior)=>{if(h==='workshop')h='institute'; // older links
-  const el=document.getElementById(h)||$('#actor'),p=el.closest('[role=tabpanel]');
+  const el=document.getElementById(h)||$('#institute'),p=el.closest('[role=tabpanel]');
   if(!p)return;
   show(p.id);
   if(el===p)scrollTo({top:0,behavior:'instant'});else el.scrollIntoView({behavior})};
