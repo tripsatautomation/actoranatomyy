@@ -1,6 +1,6 @@
-# Saahhil Sethi
+# Actor Anatomyy by Saahhil Sethi
 
-Website for Saahhil Sethi, actor and acting teacher.
+Website for Actor Anatomyy, a training and research institute of acting in Mumbai.
 Live at https://tripsatautomation.github.io/saahilsethi/
 
 To update it, edit the "EDIT HERE" block at the top of `index.html`.
