@@ -40,8 +40,9 @@ const SITE = {
     { title: "Partner work",      photo: "media/session-trio.webp" }
   ],
 
-  // Only add words a real student has agreed to share.
+  // Only add words a real student has agreed to share. "main: true" makes a film the tall one.
   feedback: [
+    { kind: "video", main: true, name: "Actors on the training and their mentor", note: "Watch the film, 2 minutes", video: "media/actors-feedback.mp4", poster: "media/actors-feedback-poster.webp" },
     { kind: "video", name: "Students on their training", note: "Watch the film", video: "media/student-feedback.mp4", poster: "media/feedback-poster.webp" },
     { kind: "quote", name: "@divi_aagstay",  text: "You are not only knowledgeable, technically but you are great Mentor also." },
     { kind: "note",  name: "@rudrakshgargg", text: "It enhanced the acting training I have been pursuing for the past two years and significantly transformed my approach toward acting." },
@@ -169,6 +170,7 @@ button.ph:hover .play{background:var(--rust)}
 .ex li:first-child{border-top:1px solid var(--line)}
 .fb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .fb>*{min-height:270px;aspect-ratio:auto}
+.fb .main{grid-row:span 3}.fb .main .play{top:60%}.fb .main>img{object-position:50% 20%}
 .say{border-radius:10px;padding:28px;font-style:italic;font-size:23px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .say span{font-size:18px;font-style:normal}
 .say.q{background:var(--olive);color:var(--paper)}.say.n{background:#e6c99d}
@@ -201,7 +203,7 @@ dialog::backdrop{background:#12110ae0}
 
 @media(max-width:1000px){
   .prog{grid-template-columns:110px 1fr}.prog ul,.prog .btn{grid-column:2}.prog .btn{justify-self:start}
-  .fb{grid-template-columns:1fr 1fr}
+  .fb{grid-template-columns:1fr 1fr}.fb .main{grid-row:span 2}
   .gal{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
   .gal .ph:nth-child(n){grid-row:auto}
 }
@@ -218,7 +220,7 @@ dialog::backdrop{background:#12110ae0}
   .split .ph,.disc{max-width:420px;margin-inline:auto}
 }
 @media(max-width:560px){
-  .fb{grid-template-columns:1fr}.fb>*{height:auto;min-height:220px}
+  .fb{grid-template-columns:1fr}.fb>*{height:auto;min-height:220px}.fb .main{grid-row:auto;aspect-ratio:4/5}
   .prog{grid-template-columns:76px 1fr;align-items:start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -386,7 +388,7 @@ const slot=({title,note='',photo='',video,cls='wide',light})=>{
 $('#mentor-photo').innerHTML=slot({title:'Saahhil Sethi',photo:SITE.mentorPhoto,cls:'tall',light:1});
 $('#wvids').innerHTML=SITE.inSession.map(g=>slot({title:g.title,note:g.note,photo:g.photo,video:g.video,cls:''})).join('');
 $('#teach').innerHTML=slot({title:'On the floor with actors',photo:SITE.teachingPhoto,cls:'',light:1});
-$('#fb').innerHTML=SITE.feedback.map(f=>f.kind==='video'?slot({title:f.name||'Student film',note:f.note,photo:f.poster,video:f.video,cls:''}):`<figure class="say ${f.kind==='quote'?'q':'n'}"><p>${esc(f.text||(f.kind==='quote'?'A student’s words will go here.':'A longer written note from a student will go here.'))}</p><span>${esc(f.name||'Student name')}</span></figure>`).join('');
+$('#fb').innerHTML=SITE.feedback.map(f=>f.kind==='video'?slot({title:f.name||'Student film',note:f.note,photo:f.poster,video:f.video,cls:f.main?'main':''}):`<figure class="say ${f.kind==='quote'?'q':'n'}"><p>${esc(f.text||(f.kind==='quote'?'A student’s words will go here.':'A longer written note from a student will go here.'))}</p><span>${esc(f.name||'Student name')}</span></figure>`).join('');
 
 /* whatsapp */
 const MSG={
