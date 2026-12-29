@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saahhil Sethi</title>
-<meta name="claude:search" content="Portfolio website for Saahhil Sethi, actor and acting teacher in Mumbai. Two tabs: the actor (biography, showreel, work, photographs, casting details) and the institute, Actor Anatomyy by Saahhil Sethi (about, training philosophy, six programs, student feedback, enquiry form). Parchment paper look with a brain-and-face artwork, coloured ribbons and slanted colour bands. Photos, videos and credits are placeholders.">
+<meta name="claude:search" content="Portfolio website for Saahhil Sethi, actor and acting teacher in Mumbai. Two tabs: the actor (biography, showreel, work, photographs, casting details) and the institute, Actor Anatomyy by Saahhil Sethi (about, training philosophy, six programs, student feedback, enquiry form). Parchment paper look with a brain-and-face artwork, coloured ribbons and slanted colour bands. Acting photos and films are placeholders.">
 <meta name="description" content="Saahhil Sethi, actor and acting teacher in Mumbai. Showreel, work and photographs, plus Actor Anatomyy by Saahhil Sethi, his training institute of acting.">
 <link rel="icon" href="art/mask.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,11 +27,11 @@ const SITE = {
   instagram: "https://www.instagram.com/actoranatomyy/",
   imdb: "",
 
-  portrait: "",                       // tall photo beside the biography
-  mentorPhoto: "",                    // tall photo on the institute tab; uses the portrait if empty
+  portrait: "media/portrait.webp",                       // tall photo beside the biography
+  mentorPhoto: "media/mentor.webp",                    // tall photo on the institute tab; uses the portrait if empty
   stagePhoto: "",                     // wide photo, theatre
   screenPhoto: "",                    // wide photo, film or series
-  teachingPhoto: "",                  // wide photo, Saahhil teaching
+  teachingPhoto: "media/teaching.webp",                  // wide photo, Saahhil teaching
 
   reels: [                            // the first one is shown large
     { title: "Showreel",         note: "Two to three minutes, latest work first", video: "", poster: "" },
@@ -70,18 +70,24 @@ const SITE = {
     ["Represented by", ""]
   ],
 
-  instituteVideos: [
-    { title: "Inside a session",    note: "A short film from the training floor", video: "", poster: "" },
-    { title: "Exercise in practice", note: "One exercise, start to finish",       video: "", poster: "" },
-    { title: "Saahhil on acting",    note: "A talk or interview clip",             video: "", poster: "" }
+  // Photos and films from training. Give "video" for a film, or just "photo" for a photograph.
+  inSession: [
+    { title: "Watching the work", photo: "media/session-watching.webp" },
+    { title: "Coaching an actor", note: "Watch the film", video: "media/training.mp4", photo: "media/training-poster.webp" },
+    { title: "On the floor",      photo: "media/session-floor.webp" },
+    { title: "Stillness",         photo: "media/session-stillness.webp" },
+    { title: "The group",         photo: "media/session-group.webp" },
+    { title: "Partner work",      photo: "media/session-trio.webp" }
   ],
 
   // Only add words a real student has agreed to share.
   feedback: [
-    { kind: "video", name: "", video: "", poster: "" },
-    { kind: "video", name: "", video: "", poster: "" },
-    { kind: "quote", name: "", text: "" },
-    { kind: "note",  name: "", text: "" }
+    { kind: "video", name: "Students on their training", note: "Watch the film", video: "media/student-feedback.mp4", poster: "media/feedback-poster.webp" },
+    { kind: "quote", name: "@divi_aagstay",  text: "You are not only knowledgeable, technically but you are great Mentor also." },
+    { kind: "note",  name: "@rudrakshgargg", text: "It enhanced the acting training I have been pursuing for the past two years and significantly transformed my approach toward acting." },
+    { kind: "note",  name: "@shaant.anu",    text: "For me, it’s been an incredibly transformative journey of self-discovery and a deeper understanding of the craft." },
+    { kind: "quote", name: "@shivesh7",      text: "Really helped me to push myself, bring out the real emotions n act naturally." },
+    { kind: "note",  name: "@ranjanagodaraofficial", text: "What a mentor to have … learning so much from you." }
   ]
 };
 </script>
@@ -191,6 +197,8 @@ button.ph:hover .play{background:var(--rust)}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-block:calc(var(--slant)*-1);position:relative;z-index:-1}
 .pair .ph{border-radius:0;aspect-ratio:auto;height:clamp(380px,46vw,640px)}
 .pair .ph .cap{padding-bottom:calc(var(--slant) + 34px);text-align:center}
+#teach .ph:has(>img) .cap{display:none}
+#teach .ph>img{object-position:50% 62%}
 .pair .ph .cap b{font-size:clamp(32px,4vw,54px);font-weight:500}
 
 .filter{display:flex;gap:8px;flex-wrap:wrap}
@@ -219,8 +227,8 @@ dt{font-weight:600}dd{text-align:right}.todo{color:#74603a;font-style:italic}
 .ex{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
 .ex ul{list-style:none}.ex li{padding:14px 0;border-bottom:1px solid var(--line);font:italic 500 clamp(26px,2.8vw,38px)/1.15 var(--serif)}
 .ex li:first-child{border-top:1px solid var(--line)}
-.fb{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1.2fr;gap:18px}
-.fb>*{height:290px;aspect-ratio:auto}
+.fb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fb>*{min-height:270px;aspect-ratio:auto}
 .say{border-radius:10px;padding:28px;font-style:italic;font-size:23px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .say span{font-size:18px;font-style:normal}
 .say.q{background:var(--olive);color:var(--paper)}.say.n{background:#e6c99d}
@@ -246,6 +254,7 @@ dialog{border:0;padding:0;background:var(--olive);color:var(--paper);width:min(1
 dialog::backdrop{background:#12110ae0}
 #view{display:grid;place-items:center}
 #view>:is(iframe,video){width:100%;aspect-ratio:16/9;border:0;display:block;max-height:78vh;background:#000}
+#view>video.up{width:auto;height:78vh;aspect-ratio:auto;max-width:100%}
 #view>img{max-height:80vh;width:auto}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 20px}
 .bar .btn{min-height:44px}
@@ -446,8 +455,8 @@ dialog::backdrop{background:#12110ae0}
   <div id="teach" class="pair" style="grid-template-columns:1fr;margin-top:0"></div>
 
   <section class="band flip olive dark" id="sessions"><div class="wrap">
-    <div class="head"><h2>In session</h2><p>Films from the training floor.</p></div>
-    <div class="reels" id="wvids"></div>
+    <div class="head"><h2>In session</h2><p>Photographs and film from the training floor.</p></div>
+    <div class="gal" id="wvids"></div>
   </div></section>
 
   <section class="sec"><div class="wrap ex">
@@ -513,15 +522,15 @@ const slot=({title,note='',photo='',video,cls='wide',light})=>{
   return `<${tag} class="ph ${cls} ${light&&!photo?'light':''}" ${live?`type="button" data-m="${id}" aria-label="${isVid?'Play':'View'} ${esc(title)}"`:''}>${photo?`<img src="${esc(photo)}" alt="${esc(title)}" loading="lazy">`:geo(n++)}${isVid?'<span class="play"></span>':''}<span class="cap"><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span></${tag}>`;
 };
 const vid=v=>slot({title:v.title,note:v.note,photo:v.poster,video:v.video});
-$('#portrait').innerHTML=slot({title:'Portrait',photo:SITE.portrait,cls:'tall',light:1});
+$('#portrait').innerHTML=slot({title:'Saahhil Sethi',photo:SITE.portrait,cls:'tall',light:1});
 $('#mentor-photo').innerHTML=slot({title:'Saahhil Sethi',photo:SITE.mentorPhoto||SITE.portrait,cls:'tall',light:1});
 $('#reels').innerHTML=SITE.reels.map(vid).join('');
-$('#wvids').innerHTML=SITE.instituteVideos.map(vid).join('');
+$('#wvids').innerHTML=SITE.inSession.map(g=>slot({title:g.title,note:g.note,photo:g.photo,video:g.video,cls:''})).join('');
 $('#pair').innerHTML=slot({title:'On stage',photo:SITE.stagePhoto,cls:'',light:1})+slot({title:'On screen',photo:SITE.screenPhoto,cls:''});
 $('#teach').innerHTML=slot({title:'On the floor with actors',photo:SITE.teachingPhoto,cls:'',light:1});
 $('#gal').innerHTML=SITE.gallery.map((g,i)=>slot({title:g.label,photo:g.photo,cls:'',light:i%2===0})).join('');
 $('#cast').innerHTML=SITE.casting.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd class="${v?'':'todo'}">${esc(v||'To be added')}</dd></div>`).join('');
-$('#fb').innerHTML=SITE.feedback.map(f=>f.kind==='video'?slot({title:f.name||'Student film',photo:f.poster,video:f.video,cls:''}):`<figure class="say ${f.kind==='quote'?'q':'n'}"><p>${esc(f.text||(f.kind==='quote'?'A student’s words will go here.':'A longer written note from a student will go here.'))}</p><span>${esc(f.name||'Student name')}</span></figure>`).join('');
+$('#fb').innerHTML=SITE.feedback.map(f=>f.kind==='video'?slot({title:f.name||'Student film',note:f.note,photo:f.poster,video:f.video,cls:''}):`<figure class="say ${f.kind==='quote'?'q':'n'}"><p>${esc(f.text||(f.kind==='quote'?'A student’s words will go here.':'A longer written note from a student will go here.'))}</p><span>${esc(f.name||'Student name')}</span></figure>`).join('');
 
 /* work filter */
 const types=['All',...new Set(SITE.credits.map(c=>c.type))];
@@ -584,7 +593,7 @@ function open(m){
   let el;
   if(!m.isVid){el=new Image;el.src=m.photo;el.alt=m.title}
   else if(yt||vm){el=document.createElement('iframe');el.src=yt?`https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`:`https://player.vimeo.com/video/${vm[1]}?autoplay=1`;el.allow='autoplay; fullscreen; encrypted-media';el.allowFullscreen=true;el.title=m.title}
-  else if(m.video){el=document.createElement('video');el.src=m.video;el.controls=el.autoplay=el.playsInline=true}
+  else if(m.video){el=document.createElement('video');el.src=m.video;el.controls=el.autoplay=el.playsInline=true;el.onloadedmetadata=()=>el.classList.toggle('up',el.videoHeight>el.videoWidth)}
   else{el=document.createElement('p');el.textContent='This video will be added soon.';el.style.padding='70px 24px 90px'}
   view.replaceChildren(el);
   if(yt||vm){const a=document.createElement('a');a.href=m.video;a.target='_blank';a.rel='noopener';a.textContent=`Watch on ${yt?'YouTube':'Vimeo'}`;a.style.padding='14px';view.append(a)}
