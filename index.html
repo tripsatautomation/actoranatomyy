@@ -27,6 +27,14 @@ const SITE = {
   instagram: "https://www.instagram.com/actor.anatomyy/",
   imdb: "",
 
+  // The discount popup, shown once per visit. Set "show" to false to switch it off.
+  offer: {
+    show: true,
+    title: "Exclusive website discount",
+    text: "Enjoy exclusive discounts on our regular fees, available only when you enrol through our website.",
+    button: "Enquire now"
+  },
+
   mentorPhoto: "media/mentor.webp",                    // tall photo beside the biography
   teachingPhoto: "media/teaching.webp",                  // wide photo, Saahhil teaching
 
@@ -203,6 +211,16 @@ dialog::backdrop{background:#12110ae0}
 #view>img{max-height:80vh;width:auto}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 20px}
 .bar .btn{min-height:44px}
+/* discount popup */
+#offer{width:min(480px,92vw);background:var(--paper);color:var(--ink);text-align:center;border-radius:14px;border-top:8px solid var(--rust)}
+.offer{position:relative;padding:34px clamp(22px,6vw,44px) 30px}
+.offer .disc{width:132px;margin:0 auto 18px}
+.offer h2{font-size:clamp(30px,7vw,38px);line-height:1.1;margin:0 0 12px}
+.offer p{font-size:20px;line-height:1.45;margin:0 0 24px}
+.offer .btn{width:100%;background:var(--olive);color:var(--paper);border-color:var(--olive)}
+.offer .btn:hover{background:var(--rust);border-color:var(--rust)}
+.offer .later{min-height:44px;margin-top:8px;padding:6px 16px;border:0;background:none;color:var(--soft);font:inherit;font-size:17px;text-decoration:underline;cursor:pointer}
+.offer .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font:400 30px/1 var(--serif);cursor:pointer}
 
 @media(max-width:1000px){
   .prog{grid-template-columns:110px 1fr}.prog ul,.prog .btn{grid-column:2}.prog .btn{justify-self:start}
@@ -360,6 +378,14 @@ dialog::backdrop{background:#12110ae0}
 
 <dialog id="dlg" aria-labelledby="dlg-t"><div class="bar"><h3 id="dlg-t"></h3><button class="btn dark" id="dlg-x">Close</button></div><div id="view"></div></dialog>
 
+<dialog id="offer" aria-labelledby="offer-t" aria-describedby="offer-p"><div class="offer">
+  <button class="x" type="button" data-shut aria-label="Close">&times;</button>
+  <img class="disc" src="art/mask.webp" alt="">
+  <h2 id="offer-t"></h2><p id="offer-p"></p>
+  <a class="btn" href="#enquire" data-shut></a>
+  <button class="later" type="button" data-shut>Maybe later</button>
+</div></dialog>
+
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -404,7 +430,7 @@ $$('[data-link]').forEach(a=>{const k=a.dataset.link,v=SITE[k];if(!v){(a.closest
 // a real link click, since pop-up windows are often blocked
 const visit=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();
-  visit(waUrl(`Hello Saahhil, my name is ${v('#f-name')}.\nProgram: ${v('#f-prog')}\nExperience: ${v('#f-exp')}${v('#f-msg')?'\n'+v('#f-msg'):''}`))});
+  visit(waUrl(`Hello Saahhil, my name is ${v('#f-name')}.\nProgram: ${v('#f-prog')}\nExperience: ${v('#f-exp')}${v('#f-msg')?'\n'+v('#f-msg'):''}${SITE.offer.show?'\nI am enquiring through your website and would like the website discount.':''}`))});
 
 /* section links; links from the earlier two-tab site still land somewhere sensible */
 const OLD={workshop:'institute',actor:'mentor',about:'mentor',contact:'enquire'};
@@ -440,6 +466,17 @@ function open(m){
 $('#dlg-x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(!dlg.open)view.replaceChildren()});
+
+/* discount popup: once per visit, and never over a film or while someone is filling in the form */
+const offer=$('#offer');
+$('#offer-t').textContent=SITE.offer.title;$('#offer-p').textContent=SITE.offer.text;offer.querySelector('.btn').textContent=SITE.offer.button;
+offer.addEventListener('click',e=>{if(e.target===offer||e.target.closest('[data-shut]'))offer.close()});
+let seen=false;try{seen=!!sessionStorage.getItem('offer')}catch{}
+const offerSoon=ms=>setTimeout(()=>{
+  if(dlg.open||document.hidden||$('#form').contains(document.activeElement))return offerSoon(4000);
+  try{sessionStorage.setItem('offer','1')}catch{}
+  offer.showModal()},ms);
+if(SITE.offer.show&&!seen)offerSoon(3000);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
