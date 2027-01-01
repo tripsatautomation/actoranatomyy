@@ -236,7 +236,7 @@ dialog::backdrop{background:#12110ae0}
 .watch:hover{color:var(--rust)}
 .tri{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--rust)}
 .tri::after{content:"";margin-left:3px;border:8px solid transparent;border-left:13px solid #fff;border-right:0}
-#intro{--vh:min(calc(92dvh - 190px),calc(88vw*16/9));width:max-content;max-width:94vw;max-height:96dvh;border-radius:14px;border-top:8px solid var(--rust);overflow:auto}
+#intro{--vh:min(calc(92dvh - 130px),calc(88vw*16/9));width:max-content;max-width:94vw;max-height:96dvh;border-radius:14px;border-top:8px solid var(--rust);overflow:auto}
 .intro{width:max(calc(var(--vh)*9/16),min(300px,88vw));margin:auto;padding:16px 0 14px;text-align:center}
 .intro h2{font-size:clamp(23px,6vw,28px);line-height:1.15;margin:0 10px 4px;text-wrap:balance}
 .intro p{font-size:17px;line-height:1.35;margin:0 10px 12px}
@@ -245,14 +245,18 @@ dialog::backdrop{background:#12110ae0}
 .film .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#0006;color:#fff;font:400 28px/1 var(--serif);cursor:pointer;opacity:.5;transition:opacity .2s}
 .film .x:is(:hover,:focus-visible){opacity:1}
 .film i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left}
-.intro .btn{width:calc(100% - 20px);margin:12px 10px 0;min-height:50px;background:var(--rust);border-color:var(--rust);color:#fff}
+/* speaker icon in the corner, as on Reels */
+.film .snd{position:absolute;right:4px;bottom:6px;width:44px;height:44px;padding:6px;border:0;background:none;cursor:pointer;opacity:.7;transition:opacity .2s}
+.film .snd:is(:hover,:focus-visible){opacity:1}
+.snd svg{display:block;width:32px;height:32px;padding:7px;border-radius:50%;background:#0008;fill:#fff;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.film .off,.film.muted .on{display:none}.film.muted .off{display:inline}
+.film .play{display:none;pointer-events:none}.film.paused .play{display:block}
 @media(min-width:900px){
   #intro{--vh:min(80dvh,720px)}
-  .intro{width:auto;display:grid;grid-template-columns:auto 380px;grid-template-rows:1fr auto auto 1fr;column-gap:48px;padding:28px 48px 28px 28px;text-align:left}
+  .intro{width:auto;display:grid;grid-template-columns:auto 380px;grid-template-rows:1fr 1fr;column-gap:48px;padding:28px 48px 28px 28px;text-align:left}
   .film{grid-row:1/-1;margin:0}
   .intro h2{grid-column:2;grid-row:1;align-self:end;font-size:44px;margin:0 0 14px}
-  .intro p{grid-column:2;font-size:20px;margin:0 0 24px}
-  .intro .btn{grid-column:2;width:auto;justify-self:start;margin:0;padding-inline:28px}
+  .intro p{grid-column:2;font-size:20px;margin:0}
 }
 /* discount popup */
 #offer{width:min(480px,92vw);background:var(--paper);color:var(--ink);text-align:center;border-radius:14px;border-top:8px solid var(--rust)}
@@ -424,8 +428,8 @@ dialog::backdrop{background:#12110ae0}
 
 <dialog id="intro" aria-labelledby="intro-t"><div class="intro">
   <h2 id="intro-t" tabindex="-1" autofocus style="outline:0"></h2><p></p>
-  <div class="film"><video playsinline muted preload="none"></video><i></i><button class="x" type="button" aria-label="Close the video">&times;</button></div>
-  <button class="btn" type="button"></button>
+  <div class="film"><video playsinline muted preload="none"></video><i></i><button class="x" type="button" aria-label="Close the video">&times;</button><span class="play"></span>
+    <button class="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" fill="none" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="off" fill="none" d="M16 9l6 6M22 9l-6 6"/></svg></button></div>
 </div></dialog>
 
 <dialog id="offer" aria-labelledby="offer-t" aria-describedby="offer-p"><div class="offer">
@@ -532,14 +536,16 @@ const offerSoon=ms=>setTimeout(()=>{
 const offerNext=ms=>{if(SITE.offer.show&&!seen)offerSoon(ms)};
 
 /* welcome video: once per visit, then the discount popup.
-   Browsers only let a video start by itself without sound, so it starts muted with a clear sound button. */
-const intro=$('#intro'),film=intro.querySelector('video'),sound=intro.querySelector('.btn');
+   Browsers only let a video start by itself without sound, so it starts muted with a speaker icon. */
+const intro=$('#intro'),film=intro.querySelector('video'),sound=intro.querySelector('.snd');
 let greeted=false;try{greeted=!!sessionStorage.getItem('intro')}catch{}
-const label=()=>sound.textContent=film.muted?'Tap for sound':film.paused?'Play':'Pause';
-const tap=()=>{
+const label=()=>{const c=film.parentNode.classList;c.toggle('muted',film.muted);c.toggle('paused',film.paused);sound.setAttribute('aria-label',film.muted?'Turn sound on':'Turn sound off')};
+const speak=()=>{
   if(film.muted){film.muted=false;if(film.currentTime<15)film.currentTime=0;film.play().catch(()=>{})}   // hear it from the start
-  else if(film.paused)film.play().catch(()=>{});else film.pause();
+  else film.muted=true;
   label()};
+// tapping the video itself: sound on first, then pause and play
+const tap=()=>{if(film.muted&&!film.paused)speak();else if(film.paused)film.play().catch(()=>{});else film.pause()};
 const showIntro=(muted,play)=>{
   try{sessionStorage.setItem('intro','1')}catch{}
   film.poster=SITE.intro.photo;film.src=SITE.intro.video;film.muted=muted;label();
@@ -552,7 +558,7 @@ const introSoon=ms=>setTimeout(()=>{
 // the "Watch Saahhil's message" buttons: the visitor asked for it, so it plays with sound
 for(const b of document.querySelectorAll('[data-watch]'))b.onclick=()=>{greeted=true;showIntro(false,true)};
 $('#intro-t').textContent=SITE.intro.title;intro.querySelector('p').textContent=SITE.intro.text;
-film.onclick=sound.onclick=tap;film.onplay=film.onpause=film.onvolumechange=label;
+film.onclick=tap;sound.onclick=speak;film.onplay=film.onpause=film.onvolumechange=label;
 film.ontimeupdate=()=>intro.querySelector('i').style.transform=`scaleX(${film.currentTime/film.duration||0})`;
 film.onended=()=>intro.close();
 intro.querySelector('.x').onclick=()=>intro.close();
