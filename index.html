@@ -222,6 +222,10 @@ dialog::backdrop{background:#12110ae0}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 20px}
 .bar .btn{min-height:44px}
 /* welcome video */
+.watch{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:18px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:19px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.watch:hover{color:var(--rust)}
+.tri{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--rust)}
+.tri::after{content:"";margin-left:3px;border:8px solid transparent;border-left:13px solid #fff;border-right:0}
 #intro{--vh:min(calc(92dvh - 190px),calc(88vw*16/9));width:max-content;max-width:94vw;max-height:96dvh;border-radius:14px;border-top:8px solid var(--rust);overflow:auto}
 .intro{width:max(calc(var(--vh)*9/16),min(300px,88vw));margin:auto;padding:16px 0 14px;text-align:center}
 .intro h2{font-size:clamp(23px,6vw,28px);line-height:1.15;margin:0 10px 4px;text-wrap:balance}
@@ -304,6 +308,7 @@ dialog::backdrop{background:#12110ae0}
       <div class="rule"></div>
       <p>A training and research institute of acting, for serious actors.</p>
       <div class="row"><a class="btn solid" href="#programs">See the programs</a><a class="btn" href="#enquire">Enquire</a></div>
+      <button class="watch" type="button" data-watch><span class="tri"></span>Watch Saahhil’s message</button>
     </div>
   </section>
 
@@ -343,6 +348,7 @@ dialog::backdrop{background:#12110ae0}
       <p>Alongside theatre, he has worked in several films and web series, portraying significant and pivotal characters. His screen credits include <i>Assi</i>, directed by Anubhav Sinha, in which he played one of the principal antagonists, and projects associated with directors Bejoy Nambiar, Sajid Ali and Prem Mistry, among other screen productions.</p>
       <p>He is one of the founding members of Prism Theatre Society, Delhi, and Elysian Theatre Company, Mumbai. Having trained over 300 students, he places greater emphasis on one-on-one training than conventional group workshops, believing that individual attention allows him to understand an actor’s vulnerabilities, strengths and limitations, and work closely on their development.</p>
       <p>His approach to acting is rooted in the study of human psychology, behavioural patterns and the deeper mechanisms of performance. An eternal student of the craft, he continues to explore, question and research acting through every character and production, believing that every performance is an opportunity to understand human nature more deeply.</p>
+      <button class="watch" type="button" data-watch><span class="tri"></span>Watch Saahhil’s message</button>
     </div>
     <div id="mentor-photo"></div>
   </div></section>
@@ -509,6 +515,7 @@ offer.addEventListener('click',e=>{if(e.target===offer||e.target.closest('[data-
 let seen=false;try{seen=!!sessionStorage.getItem('offer')}catch{}
 const offerSoon=ms=>setTimeout(()=>{
   if(dlg.open||intro.open||document.hidden||$('#form').contains(document.activeElement))return offerSoon(4000);
+  if(seen)return;seen=true;
   try{sessionStorage.setItem('offer','1')}catch{}
   offer.showModal()},ms);
 const offerNext=ms=>{if(SITE.offer.show&&!seen)offerSoon(ms)};
@@ -522,12 +529,17 @@ const tap=()=>{
   if(film.muted){film.muted=false;if(film.currentTime<15)film.currentTime=0;film.play().catch(()=>{})}   // hear it from the start
   else if(film.paused)film.play().catch(()=>{});else film.pause();
   label()};
-const introSoon=ms=>setTimeout(()=>{
-  if(dlg.open||document.hidden||$('#form').contains(document.activeElement))return introSoon(4000);
+const showIntro=(muted,play)=>{
   try{sessionStorage.setItem('intro','1')}catch{}
-  film.poster=SITE.intro.photo;film.src=SITE.intro.video;film.muted=true;label();
+  film.poster=SITE.intro.photo;film.src=SITE.intro.video;film.muted=muted;label();
   intro.showModal();
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)film.play().catch(()=>{})},ms);
+  if(play)film.play().catch(()=>{})};
+const introSoon=ms=>setTimeout(()=>{
+  if(intro.open||greeted)return;
+  if(dlg.open||document.hidden||$('#form').contains(document.activeElement))return introSoon(4000);
+  showIntro(true,!matchMedia('(prefers-reduced-motion:reduce)').matches)},ms);
+// the "Watch Saahhil's message" buttons: the visitor asked for it, so it plays with sound
+for(const b of document.querySelectorAll('[data-watch]'))b.onclick=()=>{greeted=true;showIntro(false,true)};
 $('#intro-t').textContent=SITE.intro.title;intro.querySelector('p').textContent=SITE.intro.text;
 film.onclick=sound.onclick=tap;film.onplay=film.onpause=film.onvolumechange=label;
 film.ontimeupdate=()=>intro.querySelector('i').style.transform=`scaleX(${film.currentTime/film.duration||0})`;
