@@ -545,7 +545,7 @@ film.onclick=sound.onclick=tap;film.onplay=film.onpause=film.onvolumechange=labe
 film.ontimeupdate=()=>intro.querySelector('i').style.transform=`scaleX(${film.currentTime/film.duration||0})`;
 film.onended=()=>intro.close();
 intro.querySelector('.x').onclick=()=>intro.close();
-intro.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load();offerNext(500)});
+intro.addEventListener('close',()=>{if(intro.open)return;film.pause();film.removeAttribute('src');film.load();offerNext(500)});
 if(SITE.intro.show&&!greeted)introSoon(800);else offerNext(3000);
 }
 </script>
