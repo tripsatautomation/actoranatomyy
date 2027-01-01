@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Actor Anatomyy by Saahhil Sethi</title>
-<meta name="claude:search" content="Website for Actor Anatomyy by Saahhil Sethi, a training and research institute of acting in Mumbai. One page: about the institute, training philosophy, mentor, six programs, photos and films from training, student feedback, enquiry form. Parchment paper look with coloured ribbons and slanted colour bands.">
+<meta name="claude:search" content="Website for Actor Anatomyy by Saahhil Sethi, a training and research institute of acting in Mumbai. One page: about the institute, training philosophy, mentor, seven programs, photos and films from training, student feedback, enquiry form. Parchment paper look with coloured ribbons and slanted colour bands.">
 <meta name="description" content="Actor Anatomyy by Saahhil Sethi, a training and research institute of acting in Mumbai. Personal training for beginners and working actors, in small batches.">
 <link rel="icon" href="art/mask.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,7 +329,7 @@ dialog::backdrop{background:#12110ae0}
   <section class="twin">
     <div class="rust dark"><h2>Train in person</h2><p>Personal training in Mumbai, with two or three students in a batch, depending on the course.</p>
       <div class="row"><a class="btn" data-wa="batch"><svg class="i"><use href="#wa"/></svg>Ask about the next batch</a></div></div>
-    <div class="plum dark"><h2>Six courses</h2><p>From a beginner’s foundation to advanced training and character building.</p>
+    <div class="plum dark"><h2>Seven courses</h2><p>From a beginner’s foundation to advanced training and character building.</p>
       <div class="row"><a class="btn" href="#programs">See the courses</a></div></div>
   </section>
 
@@ -452,7 +452,8 @@ const PROGRAMS=[
  {img:'study',alt:'Pencil study of a seated figure',name:'Advanced Acting Training Program',text:'An intensive personal training program focusing on advanced acting skills, performance nuances, psychological understanding and the refinement of an actor’s craft.',info:['1 month','Up to 2 actors']},
  {img:'motion',alt:'Pencil study of a figure in motion',name:'Advanced Acting Training Program',text:'An extended and intensive training experience designed to deepen an actor’s understanding of performance, explore complex acting processes and develop greater command over the craft.',info:['2 months','Up to 2 actors']},
  {img:'mask',alt:'A sculpted head that is half brain, half face',name:'Character Building Program',text:'A specialised program focused on the psychological, emotional, behavioural and physical development of a character, enabling actors to build layered and convincing performances.',info:['Ask for duration and batch size']},
- {img:'gesture',alt:'Pencil study of an actor gesturing',name:'Specialised 15-Day Workshops',text:'Short-term, focused group workshops exploring specific dimensions of acting, performance and the creative process through practical exercises and collective exploration.',info:['15 days','Group workshop']}
+ {img:'gesture',alt:'Pencil study of an actor gesturing',name:'Specialised 15-Day Workshops',text:'Short-term, focused group workshops exploring specific dimensions of acting, performance and the creative process through practical exercises and collective exploration.',info:['15 days','Group workshop']},
+ {img:'study',alt:'Pencil study of a seated figure absorbed in a text',name:'Project-Based Training',text:'One-on-one, personalised training for actors preparing for a specific role in a play or film. From dissecting the script and developing every nuance of the character to refining the performance and providing on-set assistance, we guide the actor through the entire journey, from preparation to final performance.',info:['One-on-one','For a play or film role']}
 ];
 $('#progs').innerHTML=PROGRAMS.map((p,i)=>`<article class="prog"><img class="disc" src="art/${p.img}.webp" alt="${p.alt}" loading="lazy"><div><h3>${p.name}</h3><p>${p.text}</p>${p.topics?`<p class="topics">${p.topics.join(', ')}.</p>`:''}</div><ul>${p.info.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#enquire" data-prog="${i}" aria-label="Enquire about ${p.name}">Enquire</a></article>`).join('');
 $('#f-prog').innerHTML=PROGRAMS.map(p=>`<option>${p.name}${/^Advanced/.test(p.name)?`, ${p.info[0]}`:''}</option>`).join('')+'<option>Not sure yet</option>';
